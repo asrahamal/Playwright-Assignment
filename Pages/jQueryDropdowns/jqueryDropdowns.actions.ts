@@ -11,9 +11,9 @@ export class JqueryDropdownsAction extends HomePageActions{
         this.locators= new JqueryDropdownsLocators(page);
     }
 
-    async isjqueryDropdownsHeadingVisible(){
+    async isjqueryDropdownsHeadingVisible():Promise<boolean>{
         await this.waitForPageToLoad();
-        await expect(this.locators.jqueryDropdownsHeading).toBeVisible();
+        return await (this.locators.jqueryDropdownsHeading).isVisible();
     }
 
     async searchCountry(countryName:string){

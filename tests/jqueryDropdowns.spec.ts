@@ -9,8 +9,7 @@ test("Verify jQuery Dropdowns functionality", async ({page}) => {
     await homePage.clickOnLink('JQuery Select dropdown');
 
     let jqueryDropdowns = new JqueryDropdownsAction(page);
-    await jqueryDropdowns.isjqueryDropdownsHeadingVisible();
-    await jqueryDropdowns.searchCountry("Australia");
+    expect( await jqueryDropdowns.isjqueryDropdownsHeadingVisible()).toBeTruthy();
     await jqueryDropdowns.selectCountry("Australia");
     await jqueryDropdowns.searchState("Alaska");
     await jqueryDropdowns.selectState("Alaska");
